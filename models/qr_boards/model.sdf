@@ -1,0 +1,139 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="qr_boards">
+    <static>true</static>
+    
+    <link name="start_qr">
+      <pose>-3.5 -8.1 0.01 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://qr_boards/materials/textures/start_qr.png</albedo_map>
+              <roughness>0.8</roughness> 
+              <metalness>0.1</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+    <link name="qr_a">
+      <pose>1.72 26.1 0.01 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://qr_boards/materials/textures/qr_a.png</albedo_map>
+              <roughness>0.8</roughness> 
+              <metalness>0.1</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+    <link name="qr_b">
+      <pose>-16.81 20.72 0.01 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://qr_boards/materials/textures/qr_b.png</albedo_map>
+              <roughness>0.8</roughness> 
+              <metalness>0.1</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+    <link name="qr_c">
+      <pose>9.6 16.96 0.01 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://qr_boards/materials/textures/qr_c.png</albedo_map>
+              <roughness>0.8</roughness> 
+              <metalness>0.1</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+    <link name="qr_d">
+      <pose>5.44 6.97 0.01 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://qr_boards/materials/textures/qr_d.png</albedo_map>
+              <roughness>0.8</roughness> 
+              <metalness>0.1</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+    <link name="qr_e">
+      <pose>-9 22 0.01 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1 1 0.02</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://qr_boards/materials/textures/qr_e.png</albedo_map>
+              <roughness>0.8</roughness> 
+              <metalness>0.1</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+</sdf>

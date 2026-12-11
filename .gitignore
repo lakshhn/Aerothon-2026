@@ -1,0 +1,28 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PX4 SITL build & runtime caches
+.px4_run/
+.lib_compat/
+build/
+*.bson
+*.log
+
+# Environment & Agent metadata
+.agent/
+.agents/
+.claude/
+.gemini/
+.gsd/
+.planning/
+.vscode/
+
+# OS / IDE generated files
+.DS_Store
+*.swp
+*.swo

@@ -1,0 +1,23 @@
+# Aerothon 2026 ArduPilot SITL Parameters
+FRAME_CLASS     1
+FRAME_TYPE      1
+
+# Motor PWM range matching ArduPilotPlugin (1100 to 1900)
+MOT_PWM_MIN     1100
+MOT_PWM_MAX     1900
+
+# Speeds and vertical climb/descent
+WPNAV_SPEED     300.0
+WPNAV_SPEED_UP  150.0
+WPNAV_SPEED_DN  150.0
+LAND_SPEED      50.0
+
+# Arming checks and disarm delay
+ARMING_CHECK    1
+DISARM_DELAY    0
+
+# Rangefinder
+RNGFND1_TYPE    1
+RNGFND1_SCALING 10
+RNGFND1_PIN     0
+RNGFND1_MAX     40.0

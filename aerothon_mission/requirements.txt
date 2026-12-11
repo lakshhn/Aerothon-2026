@@ -1,0 +1,31 @@
+# Python deps for the mission autonomy. Install into the SAME Python that the gz
+# bindings use (the system python3 == 3.10 on this machine):
+#
+#   python3 -m pip install --user -r requirements.txt
+#   sudo apt install libzbar0                       # runtime lib for pyzbar
+#   sudo apt install python3-gz-transport13 python3-gz-msgs10   # gz bindings (NOT pip)
+#
+# This stack is PURE Gazebo-Transport + MAVSDK — no ROS/rclpy/cv_bridge in the loop,
+# which is why there is no longer a numpy<2 constraint (that was the cv_bridge ABI).
+#
+# One coexistence note: the apt gz Python message stubs (gz.msgs10.*_pb2) are
+# generated with an OLD protoc and only load under protobuf's pure-Python runtime,
+# while MAVSDK 3.x needs a MODERN protobuf (>=6.31). Both run fine together once you
+# force the pure-Python impl — the package sets PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION
+# automatically (run_mission.sh exports it too).
+
+numpy>=1.24             # no upper bound now (cv_bridge is gone)
+mavsdk==3.15.3
+protobuf>=6.31,<7       # match mavsdk 3.15.3 stubs (gencode 6.31.1); runtime must be >= gencode
+opencv-python>=4.8      # FULL build (needs highgui/imshow for the live pipeline windows)
+pyzbar>=0.1.9           # needs system libzbar0
+qrcode>=7.4             # SIM-SIDE only: run_arena.sh's tools/randomize_world.py renders the
+                        # per-run QR boards (cv2.QRCodeEncoder is the fallback if absent)
+pyzmq>=25               # avoidance controller ZMQ pub/sub streams (lidar + vision)
+ultralytics>=8.1        # YOLO QR locator — uses qr_yolov8n.pt for robust QR bbox detection
+pymavlink>=2.4.40       # MAVLink protocol parser and telemetry handler
+MAVProxy>=1.8.60        # Ground station proxy & SITL router
+
+# Provided by apt, NOT pip (do not pip-install these):
+#   python3-gz-transport13   gz.transport13  — pub/sub to the running Gazebo
+#   python3-gz-msgs10         gz.msgs10       — Image / LaserScan / Double messages

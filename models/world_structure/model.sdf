@@ -1,0 +1,409 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="world_structure">
+    <static>true</static>
+
+    <!-- ============================================================ -->
+    <!-- GROUND PLANE                                                  -->
+    <!-- 100x100m flat ground at Z=0                                   -->
+    <!-- ============================================================ -->
+    <link name="ground_plane">
+      <pose>0 -10 0 0 0 0</pose>
+      <collision name="ground_collision">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>100 120</size>
+          </plane>
+        </geometry>
+      </collision>
+      <visual name="ground_visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>100 120</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>0.8 0.8 0.8 1</ambient>
+          <diffuse>0.8 0.8 0.8 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================================ -->
+    <!-- FORWARD CORRIDOR (drone flies ↑ from Y=-6.1 to Y=0)          -->
+    <!-- Two parallel walls, 3.5m apart, centered around X=-3.5       -->
+    <!-- Wall height: 4m, Wall length: 6.1m (Y: -6.1 to 0)           -->
+    <!-- Color: Light Blue (0.5, 0.7, 0.9)                            -->
+    <!-- ============================================================ -->
+
+    <!-- Forward Corridor — LEFT wall (western side) -->
+    <!-- X=-5.35, runs from Y=-6.1 to Y=0 -->
+    <link name="forward_corridor_left_wall">
+      <pose>-5.35 -3.05 2.0 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.2 6.1 4</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.2 6.1 4</size></box></geometry>
+        <material>
+          <ambient>0.5 0.7 0.9 1</ambient>
+          <diffuse>0.5 0.7 0.9 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Forward Corridor — RIGHT wall (eastern side) -->
+    <!-- X=-1.65, runs from Y=-6.1 to Y=0 -->
+    <link name="forward_corridor_right_wall">
+      <pose>-1.65 -3.05 2.0 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.2 6.1 4</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.2 6.1 4</size></box></geometry>
+        <material>
+          <ambient>0.5 0.7 0.9 1</ambient>
+          <diffuse>0.5 0.7 0.9 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================================ -->
+    <!-- RETURN CORRIDOR (drone flies ↓ from Y=0 to Y=-6.1)           -->
+    <!-- Dimensions: 3.5m wide, 8 ft (2.4384m) tall                 -->
+    <!-- Length: 6.1m (Y: 0 to -6.1), Interior Clear Span: 3.5m      -->
+    <!-- Wall Height: 2.4384m, Wall Thickness: 0.20m, Centerline: X=3.50 -->
+    <!-- Clear interior lane: X ∈ [1.75, 5.25] (Width = 3.5m)        -->
+    <!-- Color: Light Blue / Gray (0.72, 0.72, 0.72)                  -->
+    <!-- ============================================================ -->
+
+    <!-- Return Corridor — WEST wall (X=1.65, outer edge X=1.55, inner edge X=1.75) -->
+    <!-- Spans Y=0 to Y=-6.1, Center Y=-3.05, Height: 8ft (2.4384m) -->
+    <link name="return_corridor_left_wall">
+      <pose>1.65 -3.05 1.2192 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.20 6.1 2.4384</size></box></geometry>
+        <surface><friction><ode/></friction></surface>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.20 6.1 2.4384</size></box></geometry>
+        <material>
+          <ambient>0.72 0.72 0.72 1</ambient>
+          <diffuse>0.80 0.80 0.80 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Return Corridor — EAST wall (X=5.35, inner edge X=5.25, outer edge X=5.45) -->
+    <!-- Spans Y=0 to Y=-6.1, Center Y=-3.05, Height: 8ft (2.4384m) -->
+    <link name="return_corridor_right_wall">
+      <pose>5.35 -3.05 1.2192 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.20 6.1 2.4384</size></box></geometry>
+        <surface><friction><ode/></friction></surface>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.20 6.1 2.4384</size></box></geometry>
+        <material>
+          <ambient>0.72 0.72 0.72 1</ambient>
+          <diffuse>0.80 0.80 0.80 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================================ -->
+    <!-- RETURN CORRIDOR OBSTACLES (Official 3.5 ft / 1.0668m Obstacles)-->
+    <!-- Single-Wall & Island Obstacles: 3.5 ft (1.0668m) wide         -->
+    <!-- Strictly NO pinch gates; effective cross-sectional width <= 3.5ft-->
+    <!-- Staggered random layout testing dynamic perception & avoidance -->
+    <!-- Full corridor height: 8 ft (2.4384m tall, Z: 0 to 2.4384m, center Z=1.2192)-->
+    <!-- Color: Warm Amber / Terracotta (0.70, 0.50, 0.30)            -->
+    <!-- ============================================================ -->
+
+    <!-- Obstacle 1 — Left/East wall @ Y=-1.5m (3.5 ft wide, clear gap on West) -->
+    <link name="return_obstacle_1">
+      <pose>4.7166 -1.5 1.2192 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>1.0668 0.20 2.4384</size></box></geometry>
+        <surface><friction><ode/></friction></surface>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1.0668 0.20 2.4384</size></box></geometry>
+        <material>
+          <ambient>0.70 0.50 0.30 1</ambient>
+          <diffuse>0.85 0.60 0.35 1</diffuse>
+          <specular>0.15 0.10 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Obstacle 2 — Right/West wall @ Y=-3.05m (3.5 ft wide, clear gap on East) -->
+    <link name="return_obstacle_2">
+      <pose>2.2834 -3.05 1.2192 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>1.0668 0.20 2.4384</size></box></geometry>
+        <surface><friction><ode/></friction></surface>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1.0668 0.20 2.4384</size></box></geometry>
+        <material>
+          <ambient>0.70 0.50 0.30 1</ambient>
+          <diffuse>0.85 0.60 0.35 1</diffuse>
+          <specular>0.15 0.10 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Obstacle 3 — Center Island @ Y=-4.6m (3.5 ft wide, blocks naive centerline, gaps on both sides) -->
+    <link name="return_obstacle_3">
+      <pose>3.5000 -4.6 1.2192 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>1.0668 0.20 2.4384</size></box></geometry>
+        <surface><friction><ode/></friction></surface>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1.0668 0.20 2.4384</size></box></geometry>
+        <material>
+          <ambient>0.70 0.50 0.30 1</ambient>
+          <diffuse>0.85 0.60 0.35 1</diffuse>
+          <specular>0.15 0.10 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================================ -->
+    <!-- DELIVERY AREA (large open area above corridors, Y=0 to Y=30) -->
+    <!-- Bounded by walls on left, right, top                          -->
+    <!-- Bottom has 3 segments with 2 gaps for corridor entrances      -->
+    <!-- Color: Dark Gray (0.3, 0.3, 0.35)                            -->
+    <!-- ============================================================ -->
+
+    <!-- Delivery Area — LEFT wall (western boundary) -->
+    <!-- X=-20, runs from Y=0 to Y=30 -->
+    <link name="delivery_area_left_wall">
+      <pose>-20 15 2.0 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.2 30 4</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.2 30 4</size></box></geometry>
+        <material>
+          <ambient>0.3 0.3 0.35 1</ambient>
+          <diffuse>0.3 0.3 0.35 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Delivery Area — RIGHT wall (eastern boundary) -->
+    <!-- X=20, runs from Y=0 to Y=30 -->
+    <link name="delivery_area_right_wall">
+      <pose>20 15 2.0 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.2 30 4</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.2 30 4</size></box></geometry>
+        <material>
+          <ambient>0.3 0.3 0.35 1</ambient>
+          <diffuse>0.3 0.3 0.35 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Delivery Area — TOP wall (northern boundary) -->
+    <!-- Y=30, spans from X=-20 to X=20 -->
+    <link name="delivery_area_top_wall">
+      <pose>0 30 2.0 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>40 0.2 4</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>40 0.2 4</size></box></geometry>
+        <material>
+          <ambient>0.3 0.3 0.35 1</ambient>
+          <diffuse>0.3 0.3 0.35 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Delivery Area — BOTTOM-LEFT wall segment                     -->
+    <!-- Y=0, from X=-19.9 to X=-5.45 (gap for forward corridor)     -->
+    <link name="delivery_area_bottom_left_wall">
+      <pose>-12.675 0 2.0 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>14.45 0.2 4</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>14.45 0.2 4</size></box></geometry>
+        <material>
+          <ambient>0.3 0.3 0.35 1</ambient>
+          <diffuse>0.3 0.3 0.35 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Delivery Area — BOTTOM-MIDDLE wall segment                   -->
+    <!-- Y=0, from X=-1.55 to X=1.5474 (between the two corridors)    -->
+    <!-- Perfectly connects forward corridor outer wall to return      -->
+    <!-- corridor outer wall with zero gap (length: 3.0974m)          -->
+    <link name="delivery_area_bottom_middle_wall">
+      <pose>-0.0013 0 2.0 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>3.0974 0.2 4</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>3.0974 0.2 4</size></box></geometry>
+        <material>
+          <ambient>0.3 0.3 0.35 1</ambient>
+          <diffuse>0.3 0.3 0.35 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Delivery Area — BOTTOM-RIGHT wall segment                    -->
+    <!-- Y=0, from X=5.4526 to X=19.9 (east of return corridor)       -->
+    <!-- Perfectly connects return corridor outer wall to delivery    -->
+    <!-- area right wall with zero gap (length: 14.4474m)             -->
+    <link name="delivery_area_bottom_right_wall">
+      <pose>12.6763 0 2.0 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>14.4474 0.2 4</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>14.4474 0.2 4</size></box></geometry>
+        <material>
+          <ambient>0.3 0.3 0.35 1</ambient>
+          <diffuse>0.3 0.3 0.35 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================================ -->
+    <!-- RED ZONE — No-fly / delivery target zone                      -->
+    <!-- 10ft × 10ft (3.048m) flat red square on the ground                      -->
+    <!-- Center: (0, 15), inside delivery area                         -->
+    <!-- ============================================================ -->
+    <link name="red_zone">
+      <pose>0 15 0.01 0 0 0</pose>
+      <visual name="visual">
+        <geometry><box><size>3.048 3.048 0.02</size></box></geometry>
+        <material>
+          <ambient>1 0 0 1</ambient>
+          <diffuse>1 0 0 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================================ -->
+    <!-- GREEN BANNERS — Ground markers for alignment/QR scanning      -->
+    <!-- 3.5m × 1.5m flat green rectangles on the ground               -->
+    <!-- Color: Green (0, 0.8, 0)                                      -->
+    <!-- ============================================================ -->
+
+    <!-- Forward Banner — at the START of forward corridor -->
+    <!-- Center: (-3.5, -6.1), at forward corridor entrance -->
+    <link name="forward_banner">
+      <pose>-3.5 -6.1 0.01 0 0 0</pose> 
+      <collision name="collision">
+        <geometry><box><size>3.5 1.5 0.02</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>3.5 1.5 0.02</size></box></geometry>
+        <material>
+          <ambient>0.0 0.85 0.15 1</ambient>
+          <diffuse>0.0 0.85 0.15 1</diffuse>
+          <specular>0.1 0.2 0.1 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Return Banner — at the entrance of return corridor -->
+    <!-- Center: (3.5, 0), at the top of return corridor (in place) -->
+    <link name="return_banner">
+      <pose>3.5 0 0.01 0 0 0</pose> 
+      <collision name="collision">
+        <geometry><box><size>3.5 1.5 0.02</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>3.5 1.5 0.02</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://world_structure/materials/textures/aerothon26_banner.png</albedo_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Return Exit Touchdown Banner — safe touchdown zone past corridor exit (Y = -6.1) -->
+    <!-- Plain blue exit banner (was green_exit_banner in exit_testing) (Center: X=3.5, Y=-8.1) -->
+    <link name="return_exit_banner">
+      <pose>3.5 -8.1 0.01 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>2.50 1.50 0.02</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>2.50 1.50 0.02</size></box></geometry>
+        <material>
+          <ambient>0.0 0.2 0.9 1</ambient>
+          <diffuse>0.0 0.2 0.9 1</diffuse>
+          <specular>0.1 0.1 0.2 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================================ -->
+    <!-- OUTER BOUNDARY — Safety perimeter around the entire world     -->
+    <!-- Tall walls (2m height) enclosing the expanded arena area      -->
+    <!-- Color: Dark (0.2, 0.2, 0.2)                                   -->
+    <!-- ============================================================ -->
+
+    <!-- Outer Boundary — TOP (north edge at Y=35) -->
+    <link name="outer_boundary_top">
+      <pose>0 35 1.0 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>50 0.2 2</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>50 0.2 2</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Outer Boundary — BOTTOM (south edge at Y=-52) -->
+    <link name="outer_boundary_bottom">
+      <pose>0 -52 1.0 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>50 0.2 2</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>50 0.2 2</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Outer Boundary — LEFT (west edge at X=-25) -->
+    <link name="outer_boundary_left">
+      <pose>-25 -8.5 1.0 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.2 87 2</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.2 87 2</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Outer Boundary — RIGHT (east edge at X=25) -->
+    <link name="outer_boundary_right">
+      <pose>25 -8.5 1.0 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.2 87 2</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.2 87 2</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+
+</sdf>

@@ -1,0 +1,867 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <!--
+    Aerothon 2026 drone, ArduPilot (ArduCopter SITL, JSON/ardupilot_gazebo) version of aerothon_drone.
+    Same airframe, camera, rangefinder and gimbal; the PX4 x500 dependency is gone (meshes are local).
+    Layout is what aerothon_arena.sdf expects: include with merge="true" and a nested model named
+    iris_with_standoffs_and_cam holding base_link. Motor order is ArduCopter quad-X:
+    ch0 front-right CCW, ch1 back-left CCW, ch2 front-left CW, ch3 back-right CW (rotor_0..3).
+  -->
+  <model name="custom_iris_with_ardupilot">
+    <model name="iris_with_standoffs_and_cam">
+      <self_collide>false</self_collide>
+      <static>false</static>
+
+      <link name="base_link">
+        <inertial>
+          <mass>2.0</mass>
+          <inertia>
+            <ixx>0.02166666666666667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.02166666666666667</iyy>
+            <iyz>0</iyz>
+            <izz>0.04000000000000001</izz>
+          </inertia>
+        </inertial>
+        <gravity>true</gravity>
+        <velocity_decay/>
+        <visual name="base_link_visual">
+          <pose>0 0 .025 0 0 3.141592654</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/NXP-HGD-CF.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name="5010_motor_base_0">
+          <pose>0.174 0.174 .032 0 0 -.45</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/5010Base.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name="5010_motor_base_1">
+          <pose>-0.174 0.174 .032 0 0 -.45</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/5010Base.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name="5010_motor_base_2">
+          <pose>0.174 -0.174 .032 0 0 -.45</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/5010Base.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name="5010_motor_base_3">
+          <pose>-0.174 -0.174 .032 0 0 -.45</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/5010Base.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name="NXP_FMUK66_FRONT">
+          <pose>0.047 .001 .043 1 0 1.57</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>.013 .007</size>
+            </plane>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+            <pbr>
+              <metal>
+                <albedo_map>model://custom_iris_with_ardupilot/materials/textures/nxp.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="NXP_FMUK66_TOP">
+          <pose>-0.023 0 .0515 0 0 -1.57</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>.013 .007</size>
+            </plane>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+            <pbr>
+              <metal>
+                <albedo_map>model://custom_iris_with_ardupilot/materials/textures/nxp.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="RDDRONE_FMUK66_TOP">
+          <pose>-.03 0 .0515 0 0 -1.57</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>.032 .0034</size>
+            </plane>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+            <pbr>
+              <metal>
+                <albedo_map>model://custom_iris_with_ardupilot/materials/textures/rd.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="base_link_collision_0">
+          <pose>0 0 .007 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.35355339059327373 0.35355339059327373 0.05</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode>
+                <min_depth>0.001</min_depth>
+                <max_vel>0</max_vel>
+              </ode>
+            </contact>
+            <friction>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <collision name="base_link_collision_1">
+          <pose>0 -0.098 -.123 -0.35 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.015 0.015 0.21</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode>
+                <min_depth>0.001</min_depth>
+                <max_vel>0</max_vel>
+              </ode>
+            </contact>
+            <friction>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <collision name="base_link_collision_2">
+          <pose>0 0.098 -.123 0.35 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.015 0.015 0.21</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode>
+                <min_depth>0.001</min_depth>
+                <max_vel>0</max_vel>
+              </ode>
+            </contact>
+            <friction>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <collision name="base_link_collision_3">
+          <pose>0 -0.132 -.2195 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.25 0.015 0.015</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode>
+                <min_depth>0.001</min_depth>
+                <max_vel>0</max_vel>
+              </ode>
+            </contact>
+            <friction>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <collision name="base_link_collision_4">
+          <pose>0 0.132 -.2195 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.25 0.015 0.015</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode>
+                <min_depth>0.001</min_depth>
+                <max_vel>0</max_vel>
+              </ode>
+            </contact>
+            <friction>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <sensor name="air_pressure_sensor" type="air_pressure">
+          <always_on>1</always_on>
+          <update_rate>50</update_rate>
+          <air_pressure>
+            <pressure>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.01</stddev>
+              </noise>
+            </pressure>
+          </air_pressure>
+        </sensor>
+        <sensor name="imu_sensor" type="imu">
+          <always_on>1</always_on>
+          <update_rate>250</update_rate>
+          <imu>
+            <angular_velocity>
+              <x>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.00018665</stddev>
+                  <dynamic_bias_stddev>3.8785e-05</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>1000</dynamic_bias_correlation_time>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.00018665</stddev>
+                  <dynamic_bias_stddev>3.8785e-05</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>1000</dynamic_bias_correlation_time>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.00018665</stddev>
+                  <dynamic_bias_stddev>3.8785e-05</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>1000</dynamic_bias_correlation_time>
+                </noise>
+              </z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.00186</stddev>
+                  <dynamic_bias_stddev>0.006</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>300</dynamic_bias_correlation_time>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.00186</stddev>
+                  <dynamic_bias_stddev>0.006</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>300</dynamic_bias_correlation_time>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.00186</stddev>
+                  <dynamic_bias_stddev>0.006</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>300</dynamic_bias_correlation_time>
+                </noise>
+              </z>
+            </linear_acceleration>
+          </imu>
+        </sensor>
+        <sensor name="navsat_sensor" type="navsat">
+          <always_on>1</always_on>
+          <update_rate>30</update_rate>
+        </sensor>
+      </link>
+
+      <!-- ===================== Gimbal payload ===================== -->
+      <!-- Single-axis servo gimbal carrying both the Arducam and the 1D rangefinder. -->
+      <link name="gimbal_link">
+        <pose relative_to="base_link">0.12 0 -0.05 0 0 0</pose>
+        <inertial>
+          <!-- Mass kept low so it barely affects hover. Inertia is deliberately set to
+               1e-3 (well above the bare-box value): a real camera+lidar gimbal driven
+               through a geared servo has high reflected inertia, and it keeps the position
+               controller numerically stable at the 250 Hz physics rate (low cmd bandwidth). -->
+          <mass>0.06</mass>
+          <inertia>
+            <ixx>0.001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.001</iyy>
+            <iyz>0</iyz>
+            <izz>0.001</izz>
+          </inertia>
+        </inertial>
+        <gravity>true</gravity>
+        <visual name="gimbal_visual">
+          <geometry>
+            <box>
+              <size>0.05 0.04 0.03</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+
+        <!-- Arducam (forward-facing). Image topic: /arducam -->
+        <sensor name="arducam" type="camera">
+          <pose>0.026 0 0 0 0 0</pose>
+          <camera>
+            <horizontal_fov>1.74</horizontal_fov>
+            <!-- 1280x960 (4:3, FOV unchanged): at the 10 m survey altitude the ~23.7 m-wide
+                 ground footprint then resolves a 1 m QR board at ~54 px — decodable by pyzbar.
+                 At 640x480 it was only ~27 px (borderline). Aspect kept 4:3 so the survey
+                 footprint math in aerothon_mission/config.py is unchanged. -->
+            <image>
+              <width>1280</width>
+              <height>960</height>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>3000</far>
+            </clip>
+          </camera>
+          <always_on>1</always_on>
+          <!-- 15 Hz (was 30): perception runs at ~5 Hz and even at 3 m/s the along-track
+               frame overlap is still >90%, so 15 Hz loses nothing while halving the GPU
+               camera-render cost — the single biggest sim load on this machine. -->
+          <update_rate>15</update_rate>
+          <visualize>true</visualize>
+          <topic>arducam</topic>
+        </sensor>
+
+        <!-- 1D rangefinder: single forward ray. Topic: /drone/rangefinder -->
+        <sensor name="rangefinder" type="gpu_lidar">
+          <pose>0.026 0 0 0 0 0</pose>
+          <!-- 10 Hz (was 20): it is only a slow corridor/forward guard; the gpu_lidar
+               still renders on the GPU, so half the rate = half that cost. -->
+          <update_rate>10</update_rate>
+          <always_on>1</always_on>
+          <visualize>true</visualize>
+          <topic>/drone/rangefinder</topic>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.1</min>
+              <max>40.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </lidar>
+        </sensor>
+      </link>
+
+      <!-- Gimbal servo joint (pitch axis). Driven by the JointPositionController below. -->
+      <joint name="servo_0" type="revolute">
+        <parent>base_link</parent>
+        <child>gimbal_link</child>
+        <pose relative_to="base_link">0.12 0 -0.05 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1.5708</lower>
+            <upper>1.5708</upper>
+            <!-- Hard torque cap: enforces the angle limits and bounds the servo. -->
+            <effort>2.0</effort>
+          </limit>
+          <!-- Light friction so the link never free-swings like a pendulum. -->
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <!-- ===================== Rotors ===================== -->
+      <link name="rotor_0">
+        <gravity>true</gravity>
+        <self_collide>false</self_collide>
+        <velocity_decay/>
+        <pose>0.174 -0.174 0.06 0 0 0</pose>
+        <inertial>
+            <mass>0.016076923076923075</mass>
+            <inertia>
+              <ixx>3.8464910483993325e-07</ixx>
+              <iyy>2.6115851691700804e-05</iyy>
+              <izz>2.649858234714004e-05</izz>
+            </inertia>
+          </inertial>
+        <visual name="rotor_0_visual">
+          <pose>-0.022 -0.14638461538461536 -0.016 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>0.8461538461538461 0.8461538461538461 0.8461538461538461</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/1345_prop_ccw.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/DarkGrey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <visual name="rotor_0_visual_motor_bell">
+          <pose>0 0 -.032 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/5010Bell.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="rotor_0_collision">
+          <pose>0 0 0 0 0 0 </pose>
+          <geometry>
+            <box>
+              <size>0.2792307692307692 0.016923076923076923 0.0008461538461538462</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode>
+                <min_depth>0.001</min_depth>
+                <max_vel>0</max_vel>
+              </ode>
+            </contact>
+            <friction>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <joint name="rotor_0_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>rotor_0</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="rotor_1">
+        <gravity>true</gravity>
+        <self_collide>false</self_collide>
+        <velocity_decay/>
+        <pose>-0.174 0.174 0.06 0 0 0</pose>
+        <inertial>
+            <mass>0.016076923076923075</mass>
+            <inertia>
+              <ixx>3.8464910483993325e-07</ixx>
+              <iyy>2.6115851691700804e-05</iyy>
+              <izz>2.649858234714004e-05</izz>
+            </inertia>
+          </inertial>
+        <visual name="rotor_1_visual">
+          <pose>-0.022 -0.14638461538461536 -0.016 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>0.8461538461538461 0.8461538461538461 0.8461538461538461</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/1345_prop_ccw.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/DarkGrey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <visual name="rotor_1_visual_motor_top">
+          <pose>0 0 -.032 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/5010Bell.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="rotor_1_collision">
+          <pose>0 0 0 0 0 0 </pose>
+          <geometry>
+            <box>
+              <size>0.2792307692307692 0.016923076923076923 0.0008461538461538462</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode>
+                <min_depth>0.001</min_depth>
+                <max_vel>0</max_vel>
+              </ode>
+            </contact>
+            <friction>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <joint name="rotor_1_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>rotor_1</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="rotor_2">
+        <gravity>true</gravity>
+        <self_collide>false</self_collide>
+        <velocity_decay/>
+        <pose>0.174 0.174 0.06 0 0 0</pose>
+        <inertial>
+            <mass>0.016076923076923075</mass>
+            <inertia>
+              <ixx>3.8464910483993325e-07</ixx>
+              <iyy>2.6115851691700804e-05</iyy>
+              <izz>2.649858234714004e-05</izz>
+            </inertia>
+          </inertial>
+        <visual name="rotor_2_visual">
+          <pose>-0.022 -0.14638461538461536 -0.016 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>0.8461538461538461 0.8461538461538461 0.8461538461538461</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/1345_prop_cw.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/DarkGrey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <visual name="rotor_2_visual_motor_top">
+          <pose>0 0 -.032 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/5010Bell.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="rotor_2_collision">
+          <pose>0 0 0 0 0 0 </pose>
+          <geometry>
+            <box>
+              <size>0.2792307692307692 0.016923076923076923 0.0008461538461538462</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode>
+                <min_depth>0.001</min_depth>
+                <max_vel>0</max_vel>
+              </ode>
+            </contact>
+            <friction>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <joint name="rotor_2_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>rotor_2</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="rotor_3">
+        <gravity>true</gravity>
+        <self_collide>false</self_collide>
+        <velocity_decay/>
+        <pose>-0.174 -0.174 0.06 0 0 0</pose>
+        <inertial>
+            <mass>0.016076923076923075</mass>
+            <inertia>
+              <ixx>3.8464910483993325e-07</ixx>
+              <iyy>2.6115851691700804e-05</iyy>
+              <izz>2.649858234714004e-05</izz>
+            </inertia>
+          </inertial>
+        <visual name="rotor_3_visual">
+          <pose>-0.022 -0.14638461538461536 -0.016 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>0.8461538461538461 0.8461538461538461 0.8461538461538461</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/1345_prop_cw.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/DarkGrey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <visual name="rotor_3_visual_motor_top">
+          <pose>0 0 -.032 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://custom_iris_with_ardupilot/meshes/5010Bell.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="rotor_3_collision">
+          <pose>0 0 0 0 0 0 </pose>
+          <geometry>
+            <box>
+              <size>0.2792307692307692 0.016923076923076923 0.0008461538461538462</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode>
+                <min_depth>0.001</min_depth>
+                <max_vel>0</max_vel>
+              </ode>
+            </contact>
+            <friction>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <joint name="rotor_3_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>rotor_3</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <!-- ===================== Motor plugins (thrust model driven by ArduPilotPlugin) ===================== -->
+      <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+        <jointName>rotor_0_joint</jointName>
+        <linkName>rotor_0</linkName>
+        <turningDirection>ccw</turningDirection>
+        <timeConstantUp>0.0125</timeConstantUp>
+        <timeConstantDown>0.025</timeConstantDown>
+        <maxRotVelocity>1100.0</maxRotVelocity>
+        <motorConstant>8.54858e-06</motorConstant>
+        <momentConstant>0.016</momentConstant>
+        <commandSubTopic>command/motor_speed</commandSubTopic>
+        <motorNumber>0</motorNumber>
+        <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+        <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+        <rotorVelocitySlowdownSim>1</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+      <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+        <jointName>rotor_1_joint</jointName>
+        <linkName>rotor_1</linkName>
+        <turningDirection>ccw</turningDirection>
+        <timeConstantUp>0.0125</timeConstantUp>
+        <timeConstantDown>0.025</timeConstantDown>
+        <maxRotVelocity>1100.0</maxRotVelocity>
+        <motorConstant>8.54858e-06</motorConstant>
+        <momentConstant>0.016</momentConstant>
+        <commandSubTopic>command/motor_speed</commandSubTopic>
+        <motorNumber>1</motorNumber>
+        <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+        <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+        <rotorVelocitySlowdownSim>1</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+      <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+        <jointName>rotor_2_joint</jointName>
+        <linkName>rotor_2</linkName>
+        <turningDirection>cw</turningDirection>
+        <timeConstantUp>0.0125</timeConstantUp>
+        <timeConstantDown>0.025</timeConstantDown>
+        <maxRotVelocity>1100.0</maxRotVelocity>
+        <motorConstant>8.54858e-06</motorConstant>
+        <momentConstant>0.016</momentConstant>
+        <commandSubTopic>command/motor_speed</commandSubTopic>
+        <motorNumber>2</motorNumber>
+        <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+        <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+        <rotorVelocitySlowdownSim>1</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+      <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+        <jointName>rotor_3_joint</jointName>
+        <linkName>rotor_3</linkName>
+        <turningDirection>cw</turningDirection>
+        <timeConstantUp>0.0125</timeConstantUp>
+        <timeConstantDown>0.025</timeConstantDown>
+        <maxRotVelocity>1100.0</maxRotVelocity>
+        <motorConstant>8.54858e-06</motorConstant>
+        <momentConstant>0.016</momentConstant>
+        <commandSubTopic>command/motor_speed</commandSubTopic>
+        <motorNumber>3</motorNumber>
+        <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+        <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+        <rotorVelocitySlowdownSim>1</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+
+      <!-- Gimbal servo: stiff position-HOLD controller (P + damping, no integral). Locks the camera to
+           the commanded angle relative to the body. Commanded on <model>/iris_with_standoffs_and_cam/servo_0
+           (gz.msgs.Double, radians), not by ArduPilot. -->
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>servo_0</joint_name>
+        <sub_topic>servo_0</sub_topic>
+        <p_gain>2.0</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.1</d_gain>
+        <cmd_max>2.0</cmd_max>
+        <cmd_min>-2.0</cmd_min>
+        <initial_position>0</initial_position>
+      </plugin>
+
+    </model>
+
+    <!-- ArduPilot SITL bridge (ardupilot_gazebo). Needs GZ_SIM_SYSTEM_PLUGIN_PATH to its build dir. -->
+    <plugin filename="ArduPilotPlugin" name="ArduPilotPlugin">
+      <fdm_addr>127.0.0.1</fdm_addr>
+      <fdm_port_in>9002</fdm_port_in>
+      <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
+      <lock_step>1</lock_step>
+      <have_32_channels>0</have_32_channels>
+      <modelXYZToAirplaneXForwardZDown degrees="true">0 0 0 180 0 0</modelXYZToAirplaneXForwardZDown>
+      <gazeboXYZToNED degrees="true">0 0 0 180 0 90</gazeboXYZToNED>
+      <imuName>iris_with_standoffs_and_cam::base_link::imu_sensor</imuName>
+    <control channel="0">
+      <jointName>iris_with_standoffs_and_cam::rotor_0_joint</jointName>
+      <useForce>1</useForce>
+      <multiplier>1000</multiplier>
+      <offset>0</offset>
+      <servo_min>1100</servo_min>
+      <servo_max>1900</servo_max>
+      <type>VELOCITY</type>
+      <p_gain>0.20</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>0</d_gain>
+      <i_max>0</i_max>
+      <i_min>0</i_min>
+      <cmd_max>2.5</cmd_max>
+      <cmd_min>-2.5</cmd_min>
+      <controlVelocitySlowdownSim>1</controlVelocitySlowdownSim>
+    </control>
+    <control channel="1">
+      <jointName>iris_with_standoffs_and_cam::rotor_1_joint</jointName>
+      <useForce>1</useForce>
+      <multiplier>1000</multiplier>
+      <offset>0</offset>
+      <servo_min>1100</servo_min>
+      <servo_max>1900</servo_max>
+      <type>VELOCITY</type>
+      <p_gain>0.20</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>0</d_gain>
+      <i_max>0</i_max>
+      <i_min>0</i_min>
+      <cmd_max>2.5</cmd_max>
+      <cmd_min>-2.5</cmd_min>
+      <controlVelocitySlowdownSim>1</controlVelocitySlowdownSim>
+    </control>
+    <control channel="2">
+      <jointName>iris_with_standoffs_and_cam::rotor_2_joint</jointName>
+      <useForce>1</useForce>
+      <multiplier>1000</multiplier>
+      <offset>0</offset>
+      <servo_min>1100</servo_min>
+      <servo_max>1900</servo_max>
+      <type>VELOCITY</type>
+      <p_gain>0.20</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>0</d_gain>
+      <i_max>0</i_max>
+      <i_min>0</i_min>
+      <cmd_max>2.5</cmd_max>
+      <cmd_min>-2.5</cmd_min>
+      <controlVelocitySlowdownSim>1</controlVelocitySlowdownSim>
+    </control>
+    <control channel="3">
+      <jointName>iris_with_standoffs_and_cam::rotor_3_joint</jointName>
+      <useForce>1</useForce>
+      <multiplier>1000</multiplier>
+      <offset>0</offset>
+      <servo_min>1100</servo_min>
+      <servo_max>1900</servo_max>
+      <type>VELOCITY</type>
+      <p_gain>0.20</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>0</d_gain>
+      <i_max>0</i_max>
+      <i_min>0</i_min>
+      <cmd_max>2.5</cmd_max>
+      <cmd_min>-2.5</cmd_min>
+      <controlVelocitySlowdownSim>1</controlVelocitySlowdownSim>
+    </control>
+    </plugin>
+  </model>
+</sdf>
